@@ -1,0 +1,140 @@
+{
+ "info": {
+  "name": "Night Watch - Night 0",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:8000"
+  }
+ ],
+ "item": [
+  {
+   "name": "GET /health",
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/health"
+   }
+  },
+  {
+   "name": "01 SESSION_START (expect ACK)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/decide",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"session_id\": \"S-014\",\n  \"seq\": 1,\n  \"received_at\": \"2026-12-10T22:30:00+06:00\",\n  \"ts\": \"2026-12-10T22:30:00+06:00\",\n  \"type\": \"SESSION_START\",\n  \"config\": {\n    \"night_start\": \"2026-12-10T22:30:00+06:00\",\n    \"night_end\": \"2026-12-11T04:00:00+06:00\",\n    \"hold_capacity_per_hour\": 5,\n    \"gap_timeout_ms\": 1500,\n    \"accounts\": [\n      {\n        \"account_id\": \"A-113\",\n        \"customer_id\": \"C-113\",\n        \"balance\": 80000\n      }\n    ],\n    \"rules\": {\n      \"version\": \"R-1\",\n      \"default\": {\n        \"decision\": \"APPROVE\",\n        \"reason\": \"NONE\"\n      },\n      \"rules\": [\n        {\n          \"id\": \"R-ATO-02\",\n          \"priority\": 10,\n          \"enabled\": true,\n          \"text\": \"If the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before, and on top of both of those either the amount is 50000 Taka or more or the account has already sent 1 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this one, then decline it as an account takeover, freeze the account, and don't check any further rules.\"\n        }\n      ]\n    }\n  }\n}"
+    }
+   }
+  },
+  {
+   "name": "02 LOGIN (expect ACK)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/decide",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"session_id\": \"S-014\",\n  \"seq\": 2,\n  \"received_at\": \"2026-12-10T22:40:02+06:00\",\n  \"ts\": \"2026-12-10T22:40:00+06:00\",\n  \"type\": \"LOGIN\",\n  \"customer\": {\n    \"id\": \"C-113\",\n    \"segment\": \"SALARIED\",\n    \"age_band\": \"26-35\",\n    \"avg_monthly_out\": 30000,\n    \"home_geo\": \"Rajshahi\",\n    \"account_age_days\": 1460,\n    \"last_active_days\": 1\n  },\n  \"device_id\": \"D-ff02\",\n  \"geo\": \"Dhaka\",\n  \"success\": false\n}"
+    }
+   }
+  },
+  {
+   "name": "03 LOGIN (expect ACK)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/decide",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"session_id\": \"S-014\",\n  \"seq\": 3,\n  \"received_at\": \"2026-12-10T23:06:10+06:00\",\n  \"ts\": \"2026-12-10T23:03:00+06:00\",\n  \"type\": \"LOGIN\",\n  \"customer\": {\n    \"id\": \"C-113\",\n    \"segment\": \"SALARIED\",\n    \"age_band\": \"26-35\",\n    \"avg_monthly_out\": 30000,\n    \"home_geo\": \"Rajshahi\",\n    \"account_age_days\": 1460,\n    \"last_active_days\": 1\n  },\n  \"device_id\": \"D-ff02\",\n  \"geo\": \"Dhaka\",\n  \"success\": false\n}"
+    }
+   }
+  },
+  {
+   "name": "04 SIM_SWAP (expect ACK)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/decide",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"session_id\": \"S-014\",\n  \"seq\": 4,\n  \"received_at\": \"2026-12-10T23:05:04+06:00\",\n  \"ts\": \"2026-12-10T23:05:00+06:00\",\n  \"type\": \"SIM_SWAP\",\n  \"customer\": {\n    \"id\": \"C-113\",\n    \"segment\": \"SALARIED\",\n    \"age_band\": \"26-35\",\n    \"avg_monthly_out\": 30000,\n    \"home_geo\": \"Rajshahi\",\n    \"account_age_days\": 1460,\n    \"last_active_days\": 1\n  }\n}"
+    }
+   }
+  },
+  {
+   "name": "05 RULES_UPDATE (expect ACK)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/decide",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"session_id\": \"S-014\",\n  \"seq\": 5,\n  \"received_at\": \"2026-12-10T23:10:00+06:00\",\n  \"ts\": \"2026-12-10T23:10:00+06:00\",\n  \"type\": \"RULES_UPDATE\",\n  \"rules\": {\n    \"version\": \"R-2\",\n    \"default\": {\n      \"decision\": \"APPROVE\",\n      \"reason\": \"NONE\"\n    },\n    \"rules\": [\n      {\n        \"id\": \"R-ATO-02\",\n        \"priority\": 10,\n        \"enabled\": true,\n        \"text\": \"Decline it as an account takeover and freeze the account when three things come together: the customer's latest SIM swap was 60 minutes ago or less, it's a transfer to a payee this customer has never paid before, and either the amount is at least 50000 Taka or this account already made at least 1 outgoing payment (a transfer, MFS cash-out, card payment or bill payment) in the 10 minutes before this one. Once that matches, don't check any further rules.\"\n      },\n      {\n        \"id\": \"R-ATO-03\",\n        \"priority\": 20,\n        \"enabled\": true,\n        \"text\": \"If the customer has failed to log in 2 or more times in the 45 minutes before this event, and their SIM was swapped 60 minutes ago or less, hold it for the analysts as an account takeover, and keep checking the rest.\"\n      }\n    ]\n  }\n}"
+    }
+   }
+  },
+  {
+   "name": "06 TRANSFER (expect HOLD)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/decide",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"session_id\": \"S-014\",\n  \"seq\": 6,\n  \"received_at\": \"2026-12-10T23:20:03+06:00\",\n  \"ts\": \"2026-12-10T23:20:00+06:00\",\n  \"type\": \"TRANSFER\",\n  \"customer\": {\n    \"id\": \"C-113\",\n    \"segment\": \"SALARIED\",\n    \"age_band\": \"26-35\",\n    \"avg_monthly_out\": 30000,\n    \"home_geo\": \"Rajshahi\",\n    \"account_age_days\": 1460,\n    \"last_active_days\": 1\n  },\n  \"account_id\": \"A-113\",\n  \"rail\": \"NPSB\",\n  \"device_id\": \"D-ff02\",\n  \"geo\": \"Dhaka\",\n  \"counterparty\": {\n    \"account_id\": \"X-771\",\n    \"bank\": \"Eastern Bank\",\n    \"name\": \"Rakib Traders\",\n    \"first_seen\": null\n  },\n  \"amount\": 15000,\n  \"memo\": \"invest bonus\"\n}"
+    }
+   }
+  },
+  {
+   "name": "07 SESSION_END (expect ACK)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "{{base}}/decide",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"session_id\": \"S-014\",\n  \"seq\": 7,\n  \"received_at\": \"2026-12-10T23:30:00+06:00\",\n  \"ts\": \"2026-12-10T23:30:00+06:00\",\n  \"type\": \"SESSION_END\"\n}"
+    }
+   }
+  }
+ ]
+}
